@@ -29,6 +29,44 @@ RTSP-compatible client
 > [full disclaimer and LICENSE](https://github.com/chias10/tuyacam-bridge-addons)
 > in the repository.
 
+## Meari / CloudEdge / ZUMIMALL (P2P)
+
+Meari cameras use the `meari_cameras` list and do not require Tuya
+Developer credentials. The add-on uses the bundled `meari_client`
+(PPCS/Kalay) and publishes its H.264 output to the same MediaMTX
+instance used by Tuya cameras.
+
+Example:
+
+```yaml
+meari_cameras:
+  - name: zumimall
+    did: "YOUR_DID"
+    suffix: "YOUR_SUFFIX"
+    hostkey: "YOUR_HOSTKEY"
+    initstring: "YOUR_INITSTRING"
+    licenceid: "YOUR_LICENCE_ID"
+    stream: 0
+```
+
+The bundled client's usage string identifies its final optional
+argument as `i1`:
+
+```text
+meari_client <did> <suffix> <hostKey> <initstring> <licenceid> <seconds> [i1=1]
+```
+
+The add-on passes `0` as the duration argument and the configured
+`stream` value as `i1`. Values `0` and `1` are exposed as two
+profile choices by this add-on. They do not guarantee a specific pixel
+resolution; actual output depends on the camera, firmware, and SDK.
+
+To verify the actual incoming profile, inspect the add-on log after
+connecting. FFmpeg's input stream report should show the delivered
+codec and dimensions, for example `Video: h264, ... 1920x1080` or
+`640x360`. Use that reported resolution rather than assuming it from
+the requested `stream` value.
+
 ## Before installing
 
 You'll need, from your [Tuya IoT developer console](https://iot.tuya.com/):
