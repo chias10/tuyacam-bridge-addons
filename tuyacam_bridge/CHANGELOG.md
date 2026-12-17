@@ -1,3 +1,9 @@
+## 3.3.2
+
+- Diagnóstico Meari: FFmpeg muestra el códec y la resolución reales recibidos.
+- Validación del selector `stream` (0 o 1) y documentación del argumento `i1` del cliente.
+- La resolución efectiva depende de la cámara/firmware y se confirma en los logs; no se presupone HD/SD por el valor solicitado.
+
 ## 3.3.1
 
 - Fix: el launcher de Meari terminaba de inmediato (bug de wait en pipeline) y causaba reinicios en loop.
